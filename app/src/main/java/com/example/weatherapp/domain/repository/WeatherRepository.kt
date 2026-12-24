@@ -1,7 +1,6 @@
 package com.example.weatherapp.domain.repository
 
 import com.example.weatherapp.domain.model.City
-import com.google.android.gms.awareness.state.Weather
 
 interface WeatherRepository {
 
@@ -9,7 +8,7 @@ interface WeatherRepository {
         latitude: Double,
         longitude: Double,
         city: String
-    ): Weather
+    ): com.example.weatherapp.domain.model.Weather
 
     suspend fun searchCities(
         query: String
