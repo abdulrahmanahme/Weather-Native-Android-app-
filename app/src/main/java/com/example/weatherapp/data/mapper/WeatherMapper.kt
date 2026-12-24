@@ -1,5 +1,6 @@
 import com.example.weatherapp.data.dao.CityDto
 import com.example.weatherapp.data.dao.WeatherResponseDto
+import com.example.weatherapp.domain.model.City
 import com.example.weatherapp.domain.model.DailyForecast
 import com.example.weatherapp.domain.model.HourlyForecast
 import com.example.weatherapp.domain.model.Weather
