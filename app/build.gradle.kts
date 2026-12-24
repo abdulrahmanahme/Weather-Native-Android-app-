@@ -46,6 +46,7 @@ dependencies {
 
     // Hilt
     implementation("com.google.dagger:hilt-android:2.59.2")
+    implementation("com.google.android.gms:play-services-contextmanager:9.4.0")
     ksp("com.google.dagger:hilt-compiler:2.59.2")
     // ViewModel
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.10.0")
