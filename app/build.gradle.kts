@@ -37,17 +37,23 @@ android {
         compose = true
     }
 }
-
 dependencies {
+
+    // Compose
     implementation("androidx.compose.material3:material3:1.4.0")
-// Retrofit
+
+    // Retrofit
     implementation("com.squareup.retrofit2:retrofit:3.0.0")
     implementation("com.squareup.retrofit2:converter-gson:3.0.0")
 
     // Hilt
     implementation("com.google.dagger:hilt-android:2.59.2")
-    implementation("com.google.android.gms:play-services-contextmanager:9.4.0")
     ksp("com.google.dagger:hilt-compiler:2.59.2")
+    implementation("androidx.hilt:hilt-navigation-compose:1.2.0")
+
+    // Navigation
+    implementation("androidx.navigation:navigation-compose:2.9.6")
+
     // ViewModel
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.10.0")
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.10.0")
@@ -55,9 +61,10 @@ dependencies {
     // Coroutines
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2")
 
-    // Navigation
-    implementation("androidx.navigation:navigation-compose:2.9.6")
-
     // Icons
     implementation("androidx.compose.material:material-icons-extended:1.7.8")
+
+    // Location
+    implementation("com.google.android.gms:play-services-location:21.3.0")
+    implementation("androidx.compose.material:material-icons-extended")
 }

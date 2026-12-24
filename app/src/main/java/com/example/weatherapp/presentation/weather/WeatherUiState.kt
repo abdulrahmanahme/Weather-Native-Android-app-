@@ -1,4 +1,16 @@
 package com.example.weatherapp.presentation.weather
 
-class WeatherUiState {
+import com.example.weatherapp.domain.model.Weather
+
+sealed interface WeatherUiState {
+
+    data object Loading : WeatherUiState
+
+    data class Success(
+        val weather: Weather
+    ) : WeatherUiState
+
+    data class Error(
+        val message: String
+    ) : WeatherUiState
 }
