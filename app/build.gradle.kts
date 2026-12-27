@@ -49,6 +49,7 @@ android {
 
         // Hilt
         implementation("com.google.dagger:hilt-android:2.59.2")
+        ksp("androidx.hilt:hilt-compiler:1.4.0")
         ksp("com.google.dagger:hilt-compiler:2.59.2")
         implementation("androidx.hilt:hilt-common:1.4.0")
         implementation("androidx.hilt:hilt-work:1.4.0")
