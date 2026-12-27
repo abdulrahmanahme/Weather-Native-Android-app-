@@ -2,6 +2,7 @@ package com.example.weatherapp.core.navigation
 
 import android.net.Uri
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.platform.LocalContext
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -9,6 +10,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.example.weatherapp.presentation.search.SearchScreen
 import com.example.weatherapp.presentation.weather.WeatherScreen
+import com.example.weatherapp.widget.WeatherWidgetScheduler
 
 private const val WEATHER_ROUTE =
     "weather/{latitude}/{longitude}/{city}"
@@ -65,13 +67,20 @@ fun AppNavigation() {
             route = SEARCH_ROUTE
         ) {
 
+            val context = LocalContext.current
+
             SearchScreen(
                 onCitySelected = { selectedCity ->
 
-                    val route = "weather/" +
-                            "${selectedCity.latitude}/" +
-                            "${selectedCity.longitude}/" +
-                            Uri.encode(selectedCity.name)
+                    WeatherWidgetScheduler.schedule(
+                        context = context,
+                        latitude = selectedCity.latitude,
+                        longitude = selectedCity.longitude,
+                        city = selectedCity.name
+                    )
+
+                    val route =
+                        "weather/${selectedCity.latitude}/${selectedCity.longitude}/${Uri.encode(selectedCity.name)}"
 
                     navController.navigate(route) {
                         popUpTo(SEARCH_ROUTE) {
